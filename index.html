@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>張文諺 | 個人履歷網站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: #0f172a;
+      color: white;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    header {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(circle at top left, rgba(59,130,246,0.3), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(6,182,212,0.25), transparent 30%),
+        #020617;
+      position: relative;
+    }
+
+    nav {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 999;
+      backdrop-filter: blur(10px);
+      background: rgba(2, 6, 23, 0.7);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      transition: 0.3s;
+      color: #cbd5e1;
+    }
+
+    .nav-links a:hover {
+      color: #38bdf8;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero-text h1 {
+      font-size: 4rem;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero-text h1 span {
+      color: #38bdf8;
+    }
+
+    .hero-text p {
+      color: #cbd5e1;
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-weight: 600;
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: #38bdf8;
+      color: #0f172a;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(56,189,248,0.4);
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(255,255,255,0.15);
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.08);
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 40px;
+      border-radius: 30px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    }
+
+    .hero-card h3 {
+      margin-bottom: 20px;
+      color: #38bdf8;
+    }
+
+    .hero-card ul {
+      list-style: none;
+    }
+
+    .hero-card li {
+      margin-bottom: 16px;
+      color: #e2e8f0;
+    }
+
+    section {
+      padding: 100px 0;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 50px;
+      text-align: center;
+    }
+
+    .section-title span {
+      color: #38bdf8;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about-box {
+      background: rgba(255,255,255,0.04);
+      padding: 40px;
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .about-box p {
+      color: #cbd5e1;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .skill-card {
+      background: rgba(255,255,255,0.04);
+      padding: 30px;
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: 0.3s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-8px);
+      border-color: #38bdf8;
+    }
+
+    .skill-card h3 {
+      margin-bottom: 15px;
+      color: #38bdf8;
+    }
+
+    .timeline {
+      position: relative;
+      margin-left: 20px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 3px;
+      height: 100%;
+      background: #38bdf8;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 40px;
+      margin-bottom: 50px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -9px;
+      top: 10px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #38bdf8;
+    }
+
+    .timeline-item h3 {
+      margin-bottom: 10px;
+    }
+
+    .timeline-item p {
+      color: #cbd5e1;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .project-card {
+      background: rgba(255,255,255,0.04);
+      border-radius: 24px;
+      padding: 30px;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      border-color: #38bdf8;
+    }
+
+    .project-card h3 {
+      margin-bottom: 15px;
+      color: #38bdf8;
+    }
+
+    .project-card p {
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 12px;
+      background: rgba(56,189,248,0.15);
+      border: 1px solid rgba(56,189,248,0.25);
+      border-radius: 999px;
+      margin-right: 10px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+
+    .contact-box {
+      text-align: center;
+      background: rgba(255,255,255,0.04);
+      padding: 60px 30px;
+      border-radius: 30px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .contact-box h2 {
+      margin-bottom: 20px;
+    }
+
+    .contact-box p {
+      color: #cbd5e1;
+      margin-bottom: 15px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #94a3b8;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .fade-in.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .about {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-text h1 {
+        font-size: 3rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-text h1 {
+        font-size: 2.3rem;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container nav-inner">
+      <div class="logo">張文諺</div>
+
+      <div class="nav-links">
+        <a href="#about">關於我</a>
+        <a href="#skills">技能</a>
+        <a href="#experience">經歷</a>
+        <a href="#projects">專案</a>
+        <a href="#contact">聯絡</a>
+      </div>
+    </div>
+  </nav>
+
+  <header>
+    <div class="container hero">
+
+      <div class="hero-text fade-in">
+        <h1>
+          張文諺<br>
+          <span>資訊管理 / 程式設計</span>
+        </h1>
+
+        <p>
+          專注於系統自動化、程式設計、多媒體剪輯與設備維護。
+          持續學習與精進技術，希望打造更高效率的工作流程與數位體驗。
+        </p>
+
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="#projects">查看作品</a>
+          <a class="btn btn-secondary" href="mailto:pierre.chang891124@gmail.com">聯絡我</a>
+        </div>
+      </div>
+
+      <div class="hero-card fade-in">
+        <h3>個人資訊</h3>
+
+        <ul>
+          <li>📍 台中市南屯區</li>
+          <li>📧 pierre.chang891124@gmail.com</li>
+          <li>📱 0909-866-708</li>
+          <li>💻 HTML / CSS / C# / Python</li>
+          <li>🎬 Premiere / Photoshop / Illustrator</li>
+        </ul>
+      </div>
+
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="container">
+
+      <h2 class="section-title fade-in">
+        關於 <span>我</span>
+      </h2>
+
+      <div class="about">
+
+        <div class="about-box fade-in">
+          <p>
+            我畢業於嶺東科技大學資訊管理系，自中學時期開始接觸影片後製與剪輯，
+            持續培養設計與技術能力。
+            
+            曾於校內電算中心擔任維修工讀生，累積電腦設備維護、系統重灌與故障排除經驗。
+            也曾擔任研究助理與企業特別助理，負責行政文書、資料管理與流程處理。
+          </p>
+        </div>
+
+        <div class="about-box fade-in">
+          <p>
+            目前持續進修程式開發與自動化技術，並積極投入 Unity、系統設計與工具開發。
+            希望結合資訊技術與實務經驗，打造能真正提升效率的數位系統。
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+
+      <h2 class="section-title fade-in">
+        專業 <span>技能</span>
+      </h2>
+
+      <div class="skills-grid">
+
+        <div class="skill-card fade-in">
+          <h3>程式設計</h3>
+          <p>HTML / CSS / C# / Unity / Python / 自動化工具開發</p>
+        </div>
+
+        <div class="skill-card fade-in">
+          <h3>多媒體設計</h3>
+          <p>Premiere / Photoshop / Illustrator / 影片剪輯</p>
+        </div>
+
+        <div class="skill-card fade-in">
+          <h3>設備維護</h3>
+          <p>PC 裝修 / 系統重灌 / 投影機與印表機維護</p>
+        </div>
+
+        <div class="skill-card fade-in">
+          <h3>行政與文書</h3>
+          <p>Excel / Word / PowerPoint / 資料整理</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+
+      <h2 class="section-title fade-in">
+        工作 <span>經歷</span>
+      </h2>
+
+      <div class="timeline">
+
+	<div class="timeline-item fade-in">
+          <h3>行政助理｜主璿新零售股份有限公司</h3>
+          <p>2024 - 2026</p>
+          <p>
+            負責各大電商平台訂單出貨及退貨作業、公司電腦設備維護維修，硬體資源分配。
+          </p>
+        </div>
+
+        <div class="timeline-item fade-in">
+          <h3>特別助理｜涓和益草本科技有限公司</h3>
+          <p>2021 - 現在</p>
+          <p>
+            負責資料整理、客戶聯絡、設備採購、行程安排與貨物寄送。
+          </p>
+        </div>
+
+        <div class="timeline-item fade-in">
+          <h3>研究助理｜嶺東科技大學</h3>
+          <p>2021 - 2022</p>
+          <p>
+            協助文書處理、資料歸檔、文件收發與行政支援。
+          </p>
+        </div>
+
+        <div class="timeline-item fade-in">
+          <h3>電算中心工讀生｜仁德醫護管理專科學校</h3>
+          <p>2018 - 2020</p>
+          <p>
+            進行校園設備維護、故障排除、線路規劃與電腦教室管理。
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+
+      <h2 class="section-title fade-in">
+        個人 <span>專案</span>
+      </h2>
+
+      <div class="projects">
+
+        <div class="project-card fade-in">
+          <h3>Unity 西洋棋遊戲</h3>
+
+          <p>
+            使用 Unity 與 C# 開發西洋棋系統，包含棋盤生成、吃子、移動判定與動畫功能。
+          </p>
+
+          <span class="tag">Unity</span>
+          <span class="tag">C#</span>
+          <span class="tag">Game Development</span>
+        </div>
+
+        <div class="project-card fade-in">
+          <h3>物流批次查詢工具</h3>
+
+          <p>
+            開發可批次查詢物流單號的小工具，自動整理查詢結果，提高作業效率。
+          </p>
+
+          <span class="tag">Python</span>
+          <span class="tag">Automation</span>
+          <span class="tag">Crawler</span>
+        </div>
+
+        <div class="project-card fade-in">
+          <h3>Discord 類通訊軟體</h3>
+
+          <p>
+            規劃具備聊天與語音功能的即時通訊系統，研究前後端架構與通訊流程。
+          </p>
+
+          <span class="tag">Networking</span>
+          <span class="tag">System Design</span>
+          <span class="tag">Realtime</span>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+
+      <div class="contact-box fade-in">
+        <h2>聯絡我</h2>
+
+        <p>📧 pierre.chang891124@gmail.com</p>
+        <p>📱 0909-866-708</p>
+        <p>📍 台中市南屯區</p>
+
+        <br>
+
+        <a class="btn btn-primary" href="mailto:pierre.chang891124@gmail.com">
+          寄送 Email
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    © 2026 張文諺 Portfolio Website
+  </footer>
+
+  <script>
+    const fadeElements = document.querySelectorAll('.fade-in');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, {
+      threshold: 0.1
+    });
+
+    fadeElements.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
